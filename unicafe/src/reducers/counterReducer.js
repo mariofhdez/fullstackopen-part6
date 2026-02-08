@@ -10,12 +10,20 @@ const counterReducer = (state = initialState, action) => {
       const good = state.good + 1;
       return { ...state, good };
     }
-    case "OK":
-      return state;
-    case "BAD":
-      return state;
+    case "OK": {
+      const ok = state.ok + 1;
+      return { ...state, ok };
+    }
+    case "BAD": {
+      const bad = state.bad + 1;
+      return { ...state, bad };
+    }
     case "ZERO":
-      return state;
+      return {
+        good: 0,
+        ok: 0,
+        bad: 0,
+      };
     default:
       return state;
   }
