@@ -1,0 +1,35 @@
+import { useDispatch, useSelector } from "react-redux";
+import { voteAnecdote } from "../reducers/anecdoteReducer";
+
+const Anecdote = ({ anecdote, handleVote }) => {
+  return (
+    <li>
+      <p>{anecdote.content}</p>
+      has {anecdote.votes} <button onClick={handleVote}>vote</button>
+    </li>
+  );
+};
+
+const AnecdoteList = () => {
+  const dispatch = useDispatch();
+  const anecdotes = useSelector((state) => state);
+  return (
+    <ul>
+      {anecdotes
+        .sort((a, b) => {
+          if (a.votes > b.votes) return -1;
+          if (a.votes < b.votes) return 1;
+          else return 0;
+        })
+        .map((a) => (
+          <Anecdote
+            key={a.id}
+            anecdote={a}
+            handleVote={() => dispatch(voteAnecdote(a.id))}
+          />
+        ))}
+    </ul>
+  );
+};
+
+export default AnecdoteList

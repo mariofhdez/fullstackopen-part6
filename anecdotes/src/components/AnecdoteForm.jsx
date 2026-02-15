@@ -6,7 +6,6 @@ const AnecdoteForm = () => {
     const addAnecdote = (e) => {
       e.preventDefault();
       const content = e.target.anecdote.value;
-      console.log(content);
       e.target.anecdote.value = "";
       dispatch(createAnecdote(content));
     };

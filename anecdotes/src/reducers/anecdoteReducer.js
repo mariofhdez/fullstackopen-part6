@@ -1,9 +1,7 @@
 const anecdoteReducer = (state = [], action) => {
   switch (action.type) {
-    case "NEW_ANECDOTE":{
-      console.log(action.payload);
+    case "NEW_ANECDOTE":
       return [...state, (action.payload)];
-    }
     case "VOTE": {
       const id = action.payload.id;
       const anecdoteToChange = state.find((a) => a.id === id);
