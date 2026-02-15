@@ -81,7 +81,12 @@ const App = () => {
         <button type="submit">add</button>
       </form>
       <ul>
-        {store.getState().map((a) => (
+        {store.getState().sort((a, b) => {
+          if (a.votes > b.votes) return -1
+          if (a.votes < b.votes) return 1
+          else return 0
+        })
+        .map((a) => (
           <li>
             <p>{a.content}</p>
             has {a.votes}{" "}
