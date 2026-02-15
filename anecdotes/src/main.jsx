@@ -1,5 +1,5 @@
 import ReactDOM from "react-dom/client";
-import { createStore } from 'redux'
+import { createStore } from "redux";
 import "./index.css";
 
 const initialState = [
@@ -30,36 +30,71 @@ const initialState = [
     votes: 0,
   },
   { content: "The only way to go fast, is to go well.", votes: 0 },
-]
+];
 
 const counterReducer = (state = initialState, action) => {
   switch (action.type) {
+    case "NEW_ANECDOTE":{
+      console.log(action.payload);
+      return [...state, (action.payload)];
+    }
     case "VOTE": {
-      const content = action.payload.content
-      const anecdoteToChange = state.find((a) => a.content === content)
+      const content = action.payload.content;
+      const anecdoteToChange = state.find((a) => a.content === content);
       const changedAnecdote = {
         ...anecdoteToChange,
         votes: anecdoteToChange.votes + 1,
-      }
-      return state.map((a) => (a.content !== content ? a : changedAnecdote))
+      };
+      return state.map((a) => (a.content !== content ? a : changedAnecdote));
     }
-    default: return state
+    default:
+      return state;
+  }
+};
+
+const store = createStore(counterReducer);
+
+const createAnecdote = (content) => {
+  return {
+    type: "NEW_ANECDOTE",
+    payload: {
+      content,
+      votes: 0,
+    }
   }
 }
 
-const store = createStore(counterReducer)
+const addAnecdote = (e) => {
+  e.preventDefault();
+  const content = e.target.anecdote.value;
+  console.log(content);
+  e.target.anecdote.value = "";
+  store.dispatch(createAnecdote(content));
+};
 
 const App = () => {
-
   return (
     <>
       <h2>Anecdotes</h2>
+      <form onSubmit={addAnecdote}>
+        <input type="text" name="anecdote" />
+        <button type="submit">add</button>
+      </form>
       <ul>
         {store.getState().map((a) => (
           <li>
             <p>{a.content}</p>
             has {a.votes}{" "}
-            <button onClick={() => store.dispatch({ type: "VOTE", payload: { content: a.content }})}>vote</button>
+            <button
+              onClick={() =>
+                store.dispatch({
+                  type: "VOTE",
+                  payload: { content: a.content },
+                })
+              }
+            >
+              vote
+            </button>
           </li>
         ))}
       </ul>
@@ -67,11 +102,11 @@ const App = () => {
   );
 };
 
-const root = ReactDOM.createRoot(document.getElementById("root"))
+const root = ReactDOM.createRoot(document.getElementById("root"));
 
 const renderApp = () => {
   root.render(<App />);
-}
+};
 
-renderApp()
-store.subscribe(renderApp)
+renderApp();
+store.subscribe(renderApp);
