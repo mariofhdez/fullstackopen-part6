@@ -1,9 +1,21 @@
-const anecdoteReducer = (state = [], action) => {
-  switch (action.type) {
-    case "NEW_ANECDOTE":
-      return [...state, (action.payload)];
-    case "VOTE": {
-      const id = action.payload.id;
+import { createSlice } from "@reduxjs/toolkit";
+
+const generateId = () => Number((Math.random() * 1000000).toFixed(0));
+
+const anecdoteSlice = createSlice({
+  name: "anecdotes",
+  initialState: [],
+  reducers: {
+    createAnecdote(state, action) {
+      const content = action.payload;
+      state.push({
+        content,
+        votes: 0,
+        id: generateId(),
+      });
+    },
+    voteAnecdote(state, action){
+      const id = action.payload;
       const anecdoteToChange = state.find((a) => a.id === id);
       const changedAnecdote = {
         ...anecdoteToChange,
@@ -11,29 +23,47 @@ const anecdoteReducer = (state = [], action) => {
       };
       return state.map((a) => (a.id !== id ? a : changedAnecdote));
     }
-    default:
-      return state;
-  }
-};
+  },
+});
 
-export const createAnecdote = (content) => {
-  return {
-    type: "NEW_ANECDOTE",
-    payload: {
-      content,
-      votes: 0,
-      id: generateId()
-    }
-  }
-}
+export const { createAnecdote, voteAnecdote } = anecdoteSlice.actions
+export default anecdoteSlice.reducer
 
-export const voteAnecdote = (id) => {
-    return {
-        type: "VOTE",
-        payload: { id }
-    }
-}
+// const anecdoteReducer = (state = [], action) => {
+//   switch (action.type) {
+//     case "NEW_ANECDOTE":
+//       return [...state, action.payload];
+//     case "VOTE": {
+//       const id = action.payload.id;
+//       const anecdoteToChange = state.find((a) => a.id === id);
+//       const changedAnecdote = {
+//         ...anecdoteToChange,
+//         votes: anecdoteToChange.votes + 1,
+//       };
+//       return state.map((a) => (a.id !== id ? a : changedAnecdote));
+//     }
+//     default:
+//       return state;
+//   }
+// };
 
-const generateId = () => Number((Math.random() * 1000000).toFixed(0));
+// export const createAnecdote = (content) => {
+//   return {
+//     type: "NEW_ANECDOTE",
+//     payload: {
+//       content,
+//       votes: 0,
+//       id: generateId(),
+//     },
+//   };
+// };
 
-export default anecdoteReducer
+// export const voteAnecdote = (id) => {
+//   return {
+//     type: "VOTE",
+//     payload: { id },
+//   };
+// };
+
+
+// export default anecdoteReducer;
