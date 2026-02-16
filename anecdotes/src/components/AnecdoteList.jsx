@@ -13,7 +13,7 @@ const Anecdote = ({ anecdote, handleVote }) => {
 const AnecdoteList = () => {
   const dispatch = useDispatch();
   const anecdotes = useSelector((state) => {
-    if( state.filter === '') return state.anecdotes
+    if( state.filter === '' || state.filter === undefined) return state.anecdotes
     else return state.anecdotes.filter(a => a.content.toLowerCase().includes(state.filter.toLowerCase()))
   });
   return (
