@@ -11,10 +11,13 @@ const AnecdoteForm = () => {
     };
 
     return(
+      <>
+      <h2>Create new</h2>
         <form onSubmit={addAnecdote}>
         <input type="text" name="anecdote" />
         <button type="submit">add</button>
       </form>
+      </>
     )
 }
 
