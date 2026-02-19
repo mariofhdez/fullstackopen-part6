@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { voteAnecdote } from "../reducers/anecdoteReducer";
+import { votingAnecdote } from "../reducers/anecdoteReducer";
 import { removeNotification, setMessage } from "../reducers/notificationReducer";
 
 const Anecdote = ({ anecdote, handleVote }) => {
@@ -30,7 +30,7 @@ const AnecdoteList = () => {
             key={a.id}
             anecdote={a}
             handleVote={() => {
-              dispatch(voteAnecdote(a.id))
+              dispatch(votingAnecdote(a))
               dispatch(setMessage(`you voted '${a.content}'`))
                     setTimeout(() => {dispatch(removeNotification())}, 5000)
             }}
