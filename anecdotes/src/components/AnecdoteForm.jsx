@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux"
 import { appendAnecdote } from "../reducers/anecdoteReducer";
-import { removeNotification, setMessage } from "../reducers/notificationReducer";
+import { setNotification } from "../reducers/notificationReducer";
 
 const AnecdoteForm = () => {
     const dispatch = useDispatch();
@@ -10,8 +10,8 @@ const AnecdoteForm = () => {
       const content = e.target.anecdote.value;
       e.target.anecdote.value = "";
       dispatch(appendAnecdote(content));
-      dispatch(setMessage('a new note was created'))
-      setTimeout(() => {dispatch(removeNotification())}, 5000)
+      dispatch(setNotification(`new anecdote '${content}'`,5000))
+      
     };
 
     return(

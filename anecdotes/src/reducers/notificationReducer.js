@@ -14,5 +14,12 @@ const notificationSlice = createSlice({
     }
 })
 
+export const setNotification = (message, time) => {
+    return async(dispatch) => {
+        dispatch(setMessage(message))
+        setTimeout(() => {dispatch(removeNotification())}, time)
+    }
+}
+
 export const { setMessage, removeNotification } = notificationSlice.actions
 export default notificationSlice.reducer
