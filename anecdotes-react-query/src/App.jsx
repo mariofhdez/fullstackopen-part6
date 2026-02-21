@@ -1,33 +1,39 @@
+import { useQuery } from '@tanstack/react-query'
+
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
 
 function App() {
+
+  const result = useQuery({
+    queryKey: ['anecdotes'],
+    queryFn: async () => {
+      const response = await fetch('http://localhost:3001/anecdotes')
+      if (!response.ok){
+        throw new Error('Failed to fetch anecdotes')
+      }
+      return await response.json()
+    },
+    refetchOnWindowFocus: false,
+    retry: 1
+  })
+
   const handleVote = (anecdote) => {
     console.log("vote");
   };
 
-  const anecdotes = [
-    {
-      content: "the app state is in redux store",
-      votes: 1,
-      id: "1",
-    },
-    {
-      content: "state changes are made with actions",
-      votes: 0,
-      id: "2",
-    },
-    {
-      id: "c47c",
-      content: "this is a new note with json db",
-      votes: 0,
-    },
-    {
-      id: "c73c",
-      content: "Let's see if it works",
-      votes: 0,
-    },
-  ];
+  console.log(JSON.parse(JSON.stringify(result)));
+
+  if(result.isLoading){
+    return <div>Loading data...</div>
+  }
+
+  if(result.isError){
+    return <p>anecdote service not available due to problems</p>
+  }
+
+  const anecdotes =  result.data
+
   return (
     <div>
       <h2>Anecdote app</h2>
