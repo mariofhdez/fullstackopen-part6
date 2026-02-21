@@ -18,7 +18,8 @@ export const createAnecdote = async (newAnecdote) => {
     const response = await fetch(baseUrl, options)
 
     if(!response.ok){
-        throw new Error('failed to create anecdote')
+        const body = await response.json() 
+        throw new Error(body.error)
     }
     return await response.json()
 }

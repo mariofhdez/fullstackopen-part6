@@ -19,6 +19,10 @@ function App() {
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
       notificationDispatch({type: 'SET_MESSAGE', payload: `new anecdote '${newAnecdote.contentcl}' was created` })
       setTimeout(() => { notificationDispatch({type: 'REMOVE'})}, 5000)
+    },
+    onError: (error) => {
+      notificationDispatch({type: 'SET_MESSAGE', payload: `${error}` })
+      setTimeout(() => { notificationDispatch({type: 'REMOVE'})}, 5000)
     }
   })
 

@@ -3,7 +3,6 @@ import NotificationContext from "../NotificationContext"
 
 const Notification = () => {
     const message = useContext(NotificationContext)
-    console.log(message);
     if(!message.notification || message.notification === null || message.notification.isEmpty){
         return null
     }
@@ -15,9 +14,6 @@ const Notification = () => {
     }
     return (
         <div style={style}>
-            {
-                console.log(message.notification)
-            }
             {message.notification}
         </div>
     )
