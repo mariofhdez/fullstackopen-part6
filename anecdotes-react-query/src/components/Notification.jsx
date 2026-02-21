@@ -1,5 +1,10 @@
-const Notification = ({message}) => {
-    if(!message || message === null){
+import { useContext } from "react"
+import NotificationContext from "../NotificationContext"
+
+const Notification = () => {
+    const message = useContext(NotificationContext)
+    console.log(message);
+    if(!message.notification || message.notification === null || message.notification.isEmpty){
         return null
     }
     const style = {
@@ -10,7 +15,10 @@ const Notification = ({message}) => {
     }
     return (
         <div style={style}>
-            {message}
+            {
+                console.log(message.notification)
+            }
+            {message.notification}
         </div>
     )
 }

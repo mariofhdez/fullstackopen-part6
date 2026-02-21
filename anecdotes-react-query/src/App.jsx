@@ -4,16 +4,21 @@ import { createAnecdote, updateAnecdote } from './requests';
 
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
+import NotificationContext from './NotificationContext';
+import { useContext } from 'react';
 import { getAll } from './requests';
 
 function App() {
     const queryClient = useQueryClient()
+    const { notificationDispatch } = useContext(NotificationContext)
 
   const newAnecdoteMutation = useMutation({
     mutationFn: createAnecdote,
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
+      notificationDispatch({type: 'SET_MESSAGE', payload: `new anecdote '${newAnecdote.contentcl}' was created` })
+      setTimeout(() => { notificationDispatch({type: 'REMOVE'})}, 5000)
     }
   })
 
@@ -22,6 +27,8 @@ function App() {
     onSuccess: (updatedAnecdote)=>{
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.map(a => a.id !== updatedAnecdote.id ? a : updatedAnecdote))
+      notificationDispatch({type: 'SET_MESSAGE', payload: `your vote is '${updatedAnecdote.content}'` })
+      setTimeout(() => { notificationDispatch({type: 'REMOVE'})}, 5000)
     }
   })
 
@@ -52,14 +59,14 @@ function App() {
   return (
     <div>
       <h2>Anecdote app</h2>
-      <Notification message={null} />
+      <Notification />
       <AnecdoteForm mutation={newAnecdoteMutation} />
 
       {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
           <p>{anecdote.content}</p>
           <p>
-            votes: {anecdote.votes}
+            votes: {anecdote.votes}{' '}
             <button onClick={() => handleVote(anecdote)}>vote</button>
           </p>
         </div>
