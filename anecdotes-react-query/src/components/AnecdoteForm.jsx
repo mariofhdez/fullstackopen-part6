@@ -1,9 +1,11 @@
-const AnecdoteForm = () => {
+
+const AnecdoteForm = ({mutation}) => {
+
   const addAnecdote = (e) => {
     e.preventDefault();
     const content = e.target.anecdote.value;
     e.target.anecdote.value = "";
-    console.log(`new anecdote ${content}`);
+    mutation.mutate({ content, votes: 0})
   };
   return (
     <div>

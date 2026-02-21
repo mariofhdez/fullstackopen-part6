@@ -1,26 +1,32 @@
 import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createAnecdote } from './requests';
 
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
+import { getAll } from './requests';
 
 function App() {
+    const queryClient = useQueryClient()
 
-  const result = useQuery({
-    queryKey: ['anecdotes'],
-    queryFn: async () => {
-      const response = await fetch('http://localhost:3001/anecdotes')
-      if (!response.ok){
-        throw new Error('Failed to fetch anecdotes')
-      }
-      return await response.json()
-    },
-    refetchOnWindowFocus: false,
-    retry: 1
+  const newAnecdoteMutation = useMutation({
+    mutationFn: createAnecdote,
+    onSuccess: (newAnecdote) => {
+      const anecdotes = queryClient.getQueryData(['anecdotes'])
+      queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
+    }
   })
 
   const handleVote = (anecdote) => {
-    console.log("vote");
+    console.log("vote", anecdote.id);
   };
+
+  const result = useQuery({
+    queryKey: ['anecdotes'],
+    queryFn: async () => getAll(),
+    refetchOnWindowFocus: false,
+    retry: 1
+  })
 
   console.log(JSON.parse(JSON.stringify(result)));
 
@@ -38,7 +44,7 @@ function App() {
     <div>
       <h2>Anecdote app</h2>
       <Notification message={null} />
-      <AnecdoteForm />
+      <AnecdoteForm mutation={newAnecdoteMutation} />
 
       {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
